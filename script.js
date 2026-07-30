@@ -1,35 +1,27 @@
-// OPERATION FUNCTIONS FOR CALCULATOR
-function addNumber(a, b) {
-    const sum = a + b;
-    console.log(sum);
-}
+const calculator = document.querySelector('.calculator');
+const keys = calculator.querySelector('.calculator-keypad');
 
-function subtractNumber(a, b){
-    const diff = a - b;
-    console.log(diff);
-}
+keys.addEventListener('click', e =>{
+    if (e.target.matches('button')){
+        console.log('Working');
+    }
 
-function divideNumber(a, b){
-    const quotient = a / b;
-    console.log(quotient);
-}
+    const key = e.target;
+    const action = key.dataset.action;
 
-function multiplyNumber(a, b){
-    const product = a * b;
-    console.log(product);
-}
+    if (!action) {
+        console.log('numkey');
+    }
 
-//VARIABLES FOR EACH PART OF DISPLAY
+    if (
+        action === 'addition' ||
+        action === 'subtraction' ||
+        action === 'multiplication' ||
+        action === 'division'
+    ) {
+        console.log('operator');
+    }
 
-const firstNumber = a;
-const secondNumber = b;
-const add = addNumber();
-const subtract = subtractNumber();
-const divide = divideNumber();
-const mutiply = multiplyNumber();
 
-//OPERATE FUNCTION FOR DIFFERENT PARTS OF THE EQUATION
+})
 
-function operate(firstNumber, secondNumber, operation){
-     
-}

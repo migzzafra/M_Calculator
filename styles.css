@@ -7,7 +7,7 @@
     --calculator-color: #434343;
     --calculator-zero-color: beige;
     --calculator-equals-color: #EF7828;
-    --calculator-bg-color: linear-gradient(320deg,rgba(13, 23, 33, 1) 0%, rgba(67, 67, 67, 1) 100%);
+    --calculator-bg-color: linear-gradient(320deg,rgb(13, 25, 33) 0%, rgb(67, 67, 67) 100%);
 }
 
 body{
@@ -26,7 +26,7 @@ main {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1.25fr 4fr;
     height: 75vh;
-    width: clamp(100px, 50%, 300px);
+    width: clamp(250px, 50%, 300px);
     box-sizing: border-box;
     padding: 20px;
     background: var(--calculator-bg-color);
@@ -40,6 +40,9 @@ main {
 
     p{
         margin: 0 0 10px 0;
+        font-family: 'Hurricane', cursive;
+        color: beige;
+        font-size: 1.5rem;
     }
 }
 
