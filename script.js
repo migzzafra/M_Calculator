@@ -29,7 +29,10 @@ keys.addEventListener('click', e =>{
         const previousKeyType = calculator.dataset.previousKeyType;
 
         if (!action) {
-            if (screenNum === '0' || previousKeyType === 'operator'){
+            if (screenNum === '0' ||
+                previousKeyType === 'operator' ||
+                previousKeyType === 'calculate'
+            ) {
                 screen.textContent = keyContent;
             } else {
                 screen.textContent = screenNum + keyContent;
@@ -51,9 +54,10 @@ keys.addEventListener('click', e =>{
             if (
             firstValue &&
             operator &&
-            previousKeyType !== 'operator'
+            previousKeyType !== 'operator' &&
+            previousKeyType !== 'calculate'
             ) {
-                const resValue = screen.textContent = operate(firstValue, operator, secondValue);
+                const resValue = operate(firstValue, operator, secondValue);
                 screen.textContent = resValue;
                 calculator.dataset.firstValue = resValue;
             } else {
@@ -66,9 +70,12 @@ keys.addEventListener('click', e =>{
         }
 
         if (action === 'decimal') {
-            if (previousKeyType === 'operator' || screen.textContent === '') {
+            if (previousKeyType === 'operator' ||
+                screen.textContent === '' ||
+                previousKeyType === 'calculate'
+            ) {
                 screen.textContent = '0.';
-            } else if (!screenNum.inlucdes('.')) {
+            } else if (!screenNum.includes('.')) {
                 screen.textContent = screenNum + '.';
             }
             calculator.dataset.previousKeyType = 'decimal';
@@ -76,31 +83,35 @@ keys.addEventListener('click', e =>{
 
         if (action === 'clear') {
             screen.textContent = '0';
-            calculator.dataset.firstValue = '0';
+            calculator.dataset.firstValue = '';
+            calculator.dataset.operator = '';
+            calculator.dataset.modValue = '';
             calculator.dataset.previousKeyType = 'clear';
             
         }
 
         if (action === 'calculate') {
-            const firstValue = calculator.dataset.firstValue;
+            let firstValue = calculator.dataset.firstValue;
             const operator = calculator.dataset.operator;
-            const secondValue = screenNum;
+            let secondValue = screenNum;
 
             if (firstValue) {
                 if (previousKeyType === 'calculate') {
                     firstValue = screenNum;
+                    secondValue = calculator.dataset.modValue;
                 }
                 screen.textContent = operate(firstValue, operator, secondValue);
             }
 
+            calculator.dataset.modValue = secondValue;
             calculator.dataset.previousKeyType = 'calculate';
         }
 
         if (action === 'delete') {
             let num = screen.textContent;
-            let newNumber = Math.floor (num / 10);
+            let newNumber = num.slice(0, -1);
 
-            screen.textContent = newNumber;
+            screen.textContent = newNumber === '' || newNumber === '-' ? '0' : newNumber;
             calculator.dataset.previousKeyType = 'delete';
         }
 

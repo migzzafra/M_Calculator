@@ -25,7 +25,7 @@ main {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1.25fr 4fr;
-    height: 75vh;
+    height: 500px;
     width: clamp(250px, 50%, 300px);
     box-sizing: border-box;
     padding: 20px;
