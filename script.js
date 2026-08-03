@@ -47,22 +47,21 @@ keys.addEventListener('click', e =>{
             const firstValue = calculator.dataset.firstValue;
             const operator = calculator.dataset.operator;
             const secondValue = screenNum;
-            
-            if (firstValue && operator) {
-                screen.textContent = operate(firstValue, operator, secondValue);
-            }
 
             if (
             firstValue &&
             operator &&
             previousKeyType !== 'operator'
             ) {
-            screen.textContent = operate(firstValue, operator, secondValue);
+                const resValue = screen.textContent = operate(firstValue, operator, secondValue);
+                screen.textContent = resValue;
+                calculator.dataset.firstValue = resValue;
+            } else {
+                calculator.dataset.firstValue = screenNum;
             }
             
             key.classList.add('is-depressed');
             calculator.dataset.previousKeyType = 'operator';
-            calculator.dataset.firstValue = screenNum;
             calculator.dataset.operator = action;
         }
 
@@ -79,6 +78,7 @@ keys.addEventListener('click', e =>{
             screen.textContent = '0';
             calculator.dataset.firstValue = '0';
             calculator.dataset.previousKeyType = 'clear';
+            
         }
 
         if (action === 'calculate') {
@@ -86,7 +86,12 @@ keys.addEventListener('click', e =>{
             const operator = calculator.dataset.operator;
             const secondValue = screenNum;
 
-            screen.textContent = operate(firstValue, operator, secondValue);
+            if (firstValue) {
+                if (previousKeyType === 'calculate') {
+                    firstValue = screenNum;
+                }
+                screen.textContent = operate(firstValue, operator, secondValue);
+            }
 
             calculator.dataset.previousKeyType = 'calculate';
         }
